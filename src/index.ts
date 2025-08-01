@@ -10,16 +10,9 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// CORS configuration for production
+// CORS configuration
 const corsOptions = {
-  origin: [
-    "http://localhost:3000",
-    "https://maplenamu-realestate.vercel.app",
-    "https://property-pilot.vercel.app",
-    "https://property-pilot-git-main-silverraining.vercel.app",
-    "https://property-pilot-silverraining.vercel.app",
-    /\.vercel\.app$/, // 모든 Vercel 도메인 허용
-  ],
+  origin: process.env.CORS_ORIGIN || "http://localhost:3000",
   credentials: true,
   optionsSuccessStatus: 200,
 };
