@@ -4,6 +4,7 @@ services:
     env: docker
     dockerfilePath: ./Dockerfile
     plan: free
+    rootDir: .
     envVars:
       - key: NODE_ENV
         value: production

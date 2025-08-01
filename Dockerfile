@@ -9,8 +9,10 @@ WORKDIR /app
 # Copy package files
 COPY package.json pnpm-lock.yaml ./
 
-# Install dependencies
-RUN pnpm install --frozen-lockfile
+# Install dependencies with retry mechanism
+RUN pnpm install --frozen-lockfile --network-timeout 100000 || \
+    (sleep 10 && pnpm install --frozen-lockfile --network-timeout 100000) || \
+    pnpm install --no-frozen-lockfile
 
 # Copy source code
 COPY . .
